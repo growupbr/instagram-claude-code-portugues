@@ -1,0 +1,304 @@
+{
+  "version": "1.0",
+  "note": "26 fórmulas de gancho para Reels, adaptadas ao Brasil. Um Reel tem dois ganchos ao mesmo tempo e eles não são a mesma frase: a primeira coisa que você fala e a primeira coisa na tela. O gancho falado tem uns dois segundos. O da tela tem um, porque é lido antes de ser ouvido. Cada fórmula traz template, exemplo preenchido, versão para a tela, para que serve e o jeito que costuma estragar. Cada fórmula também traz um regex `match`, para reconhecer um gancho achado num vídeo real, não só escrever um novo. Percorra na ordem de `classify_order`, do mais específico para o mais genérico, sem diferenciar maiúsculas. Contexto: público de donos de empresas médias brasileiras que já vendem; Instagram é o canal principal, WhatsApp fecha a venda, Pix é o pagamento. Nunca invente número, resultado ou depoimento para preencher um template: se o número não é seu e real, troque a fórmula.",
+  "rules": [
+    "Escreva a frase falada e a frase da tela separadas. Na tela é a versão mais curta e direta, seis palavras ou menos, sem pontuação desnecessária.",
+    "Sem aquecimento. O vídeo começa na frase que você normalmente só alcançaria no segundo seis.",
+    "Fale o número. 'Muito' não é número e 'bastante tempo' também não.",
+    "O primeiro frame também é gancho. Rosto parado no 0:00, sem movimento e sem texto, desperdiça três ganchos de uma vez.",
+    "Se o gancho funcionaria para qualquer outro perfil do nicho, não é o seu gancho. Coloque nele a coisa que só você pode dizer.",
+    "Gancho é promessa. Entregue antes da metade do vídeo ou a retenção que você comprou volta.",
+    "Modele vídeo vencedor adaptando ao Brasil: troque ferramenta, rede e exemplo que não fazem sentido aqui (LinkedIn vira Instagram, e-mail frio vira WhatsApp) e mostre a demonstração na tela.",
+    "Palavra-chave só com material pronto para entregar na DM. Nada é postado sem aprovação do usuário."
+  ],
+  "hooks": [
+    {
+      "id": 1,
+      "name": "Confissão de custo",
+      "template": "{Valor específico} foi o que {um erro} me custou.",
+      "example": "R$ 18 mil foi o que uma cláusula faltando no contrato me custou.",
+      "on_screen": "ERRO DE R$ 18 MIL",
+      "best_for": "Confiança, rápido. As pessoas terminam os vídeos em que quem sai mal é você.",
+      "trap": "Custo falso. 'Me custou minha paz' não é número e todo mundo percebe.",
+      "match": "\\$\\s?\\d[\\d,]*\\s+(?:is|was) what\\b|\\bcost (?:me|us|him|her|them)\\b|\\blost\\b[^.!?]{0,20}\\$\\s?\\d"
+    },
+    {
+      "id": 2,
+      "name": "Comando negativo",
+      "template": "Pare de {ação comum}. Faça {alternativa} no lugar.",
+      "example": "Pare de impulsionar post todo dia. Poste duas vezes e responda cada comentário por uma hora.",
+      "on_screen": "PARE DE IMPULSIONAR",
+      "best_for": "Salvamentos e discussão. O imperativo chama mais atenção que uma afirmação.",
+      "trap": "Mandar parar algo que ninguém faz. O hábito precisa ser um que quem assiste reconhece em si.",
+      "match": "^\\s*(?:stop|quit|never|don'?t|dont|please)\\b[^.!?]{0,30}\\b(?:do|be|make|buy|use|start|say|post|send|take|charge)?\\b|\\b(?:do not|don'?t|dont|never) (?:do|be|make|buy|use|start|say|post|take)\\b|\\bquit your\\b|^\\s*(?:pare|para|nunca|não|nao)\\b[^.!?]{0,30}\\b(?:de|faça|faca|use|usa|poste|posta|mande|manda)?\\b"
+    },
+    {
+      "id": 3,
+      "name": "Ninguém te conta",
+      "template": "Ninguém te conta que {verdade desconfortável sobre o que a pessoa quer}.",
+      "example": "Ninguém te conta que seus primeiros 30 reels vão flopar mesmo.",
+      "on_screen": "SEUS 30 PRIMEIROS FLOPAM",
+      "best_for": "Audiência nova. Te posiciona como quem fala a parte que os outros calam.",
+      "trap": "Escolher uma verdade que todo mundo já fala. Se os comentários concordam antes de você terminar, não era segredo.",
+      "match": "\\b(?:nobody|no one|nobody ever)\\s+(?:ever\\s+)?(?:tells|told|talks|talked|says|said|mentions|teaches)\\b|\\bwhat (?:nobody|no one) (?:tells|says)\\b|\\bninguém te conta\\b|\\bninguem te conta\\b|\\bo que ninguém\\b|\\bo que ninguem\\b"
+    },
+    {
+      "id": 4,
+      "name": "A substituição",
+      "template": "{Esta coisa} substituiu {coisa cara} por {preço}.",
+      "example": "Essa ferramenta de R$ 60 por mês substituiu o editor que eu pagava R$ 2 mil.",
+      "on_screen": "R$ 2 MIL → R$ 60",
+      "best_for": "Demonstração e vídeo de ferramenta. A diferença de preço faz o trabalho.",
+      "trap": "Exagerar a substituição. Se substituiu 60% do trabalho, fale 60%, ou os comentários falam por você.",
+      "match": "\\breplaced?\\b[^.!?]*\\$\\s?\\d|\\$\\s?\\d[^.!?]*\\breplaced?\\b|\\binstead of (?:paying|hiring)\\b"
+    },
+    {
+      "id": 5,
+      "name": "Colapso de tempo",
+      "template": "Isso levava {tempo longo}. Agora leva {tempo curto}.",
+      "example": "Proposta levava cinco horas. Agora leva vinte minutos.",
+      "on_screen": "5 HORAS → 20 MIN",
+      "best_for": "Vídeo de processo em que o ganho é velocidade. Lê na hora, na tela.",
+      "trap": "Proporção em que ninguém acredita. De 40 horas para 4 segundos soa mentira mesmo sendo verdade.",
+      "match": "\\bused to take\\b|\\bnow (?:it )?(?:only )?takes?\\b|\\btakes? (?:me )?\\d+\\s*(?:sec|second|min|minute|hour|hr)"
+    },
+    {
+      "id": 6,
+      "name": "O recibo",
+      "template": "Eu {fiz a coisa} por {N dias}. Aqui estão os números reais.",
+      "example": "Postei um reel por dia por 60 dias. Olha o que fez com minhas DMs.",
+      "on_screen": "60 DIAS. NÚMEROS REAIS.",
+      "best_for": "Experimento. Combina com gravação de tela do painel real, que é onde está o valor.",
+      "trap": "Não mostrar a tela. Vídeo de números sem gravação de tela é só uma afirmação de números. E número inventado, nunca.",
+      "match": "\\bi\\s+\\w+(?:ed)?\\s+[^.!?]{0,30}\\bfor\\s+\\d+\\s+(?:days?|weeks?|months?|years?)\\b|\\bhere (?:are|is) (?:the|my)\\b[^.!?]*\\bnumbers\\b|\\bwe(?:'ll| will)? do \\$\\s?\\d"
+    },
+    {
+      "id": 7,
+      "name": "Jeito errado, jeito certo",
+      "template": "Você está fazendo {coisa} errado, e a culpa não é sua. {A correção}.",
+      "example": "Você escreve legenda errado, e a culpa não é sua. O Instagram esconde tudo depois da primeira linha.",
+      "on_screen": "SUA LEGENDA É CORTADA",
+      "best_for": "Ensino. A metade 'a culpa não é sua' impede de soar insulto, que é o que mata essa fórmula.",
+      "trap": "Pular a absolvição. 'Você está fazendo errado' sozinho faz a pessoa sair em vez de aprender.",
+      "match": "\\b(?:big(?:gest)?|common|the) mistake\\b|\\bmistake (?:that|people|i)\\b|\\byou'?(?:re| are) doing\\b[^.!?]*\\bwrong\\b|\\bdoing (?:it|this) wrong\\b"
+    },
+    {
+      "id": 8,
+      "name": "Vazamento de dentro",
+      "template": "Passei {N anos} {dentro da coisa}. Olha o que a gente nunca falou em voz alta.",
+      "example": "Passei seis anos vendendo contrato de agência. Olha o que nunca entrava na proposta.",
+      "on_screen": "6 ANOS DENTRO",
+      "best_for": "Autoridade sem slide de credencial. Só funciona se os anos forem reais.",
+      "trap": "Prometer segredo e entregar o folheto. Os comentários não perdoam essa.",
+      "match": "\\bi (?:spent|worked|ran|was|have been)\\b[^.!?]*\\b\\d+\\s*\\+?\\s*years?\\b|\\bwe never (?:told|said|showed)\\b|\\bnobody (?:puts|tells you about)\\b|\\bi (?:sell|sold|run)\\b[^.!?]*\\$\\s?\\d"
+    },
+    {
+      "id": 9,
+      "name": "O roubo",
+      "template": "Rouba esse {artefato}. Levei {tempo} para acertar ele.",
+      "example": "Rouba esse follow-up de quatro linhas no WhatsApp. Levei dois anos e muito lead morto para acertar.",
+      "on_screen": "ROUBA ESSE",
+      "best_for": "Salvamentos e envios, as duas métricas que mais movem alcance.",
+      "trap": "O artefato não estar na tela. Se não dá para tirar print, não tem o que roubar.",
+      "match": "^\\s*steal\\b|\\bsteal (?:this|these|my)\\b|^\\s*(?:here'?s|this is) (?:the|my) (?:exact|literal)\\b|^\\s*rouba\\b|\\brouba (?:esse|essa|isso|meu|minha)\\b"
+    },
+    {
+      "id": 10,
+      "name": "Se é isso, assiste",
+      "template": "Se você {situação específica}, esses {tempo curto} resolvem.",
+      "example": "Se seu reel tem visualização e nenhum seguidor novo, os próximos 40 segundos resolvem.",
+      "on_screen": "VIEWS SEM SEGUIDOR?",
+      "best_for": "Qualificar forte. Menos gente fica, e quem fica é quem compra.",
+      "trap": "Situação tão ampla que não qualifica ninguém. 'Se você quer crescer' não é situação.",
+      "match": "^\\s*if (?:you|i|we|your|my|they)\\b"
+    },
+    {
+      "id": 11,
+      "name": "Lista com favorito",
+      "template": "{N} {coisas} que {resultado}. A número {k} é a que ninguém usa.",
+      "example": "5 ajustes de legenda que dobram salvamento. O número quatro é o que ninguém faz.",
+      "on_screen": "5 AJUSTES. O 4 É O CARA.",
+      "best_for": "Retenção no meio: nomear um favorito dá motivo para ficar depois do terceiro item.",
+      "trap": "N acima de sete. Ninguém acredita que você tem nove boas, e você não tem.",
+      "match": "^\\s*(?:here are\\s+)?\\d+\\s+\\w+|\\bnumber \\d+\\b|\\b(?:three|four|five|seven|ten)\\s+\\w+\\s+(?:every|that|you)\\b"
+    },
+    {
+      "id": 12,
+      "name": "A objeção",
+      "template": "\"{Objeção que eles falam de verdade}.\" Beleza. Aqui está a versão que funciona mesmo assim.",
+      "example": "\"Não quero aparecer na câmera.\" Beleza. Aqui está a versão sem rosto que ainda vende.",
+      "on_screen": "\"ODEIO APARECER\"",
+      "best_for": "Vender para quem já disse não uma vez.",
+      "trap": "Inventar a objeção. Tire ela literal de uma DM ou comentário, inclusive com o português torto.",
+      "match": "^\\s*[\\\"“'][^\\\"”']{5,120}[\\\"”'][,.]?\\s*(?:fine|ok|okay|sure|right|here)"
+    },
+    {
+      "id": 13,
+      "name": "Antes e depois, na tela",
+      "template": "{Mostre o antigo}. {Mostre o novo}. {Uma frase sobre a alavanca}.",
+      "example": "Esse era meu perfil em março. Esse é agora. Mudei o campo do nome, mais nada.",
+      "on_screen": "MARÇO / AGORA",
+      "best_for": "Qualquer coisa visual. O corte entre os dois frames é o gancho, as palavras são secundárias.",
+      "trap": "Três alavancas. Nomeie uma coisa que mudou ou a transformação para de ser crível.",
+      "match": "\\b(?:this|that) was\\b[^.!?]*[.!?]\\s*(?:this|that) is\\b|\\bbefore\\b[^.!?]*\\bafter\\b|\\bi (?:look|looked) back at\\b"
+    },
+    {
+      "id": 14,
+      "name": "A chamada nominal",
+      "template": "{Grupo específico}, esse é o que você vem ignorando.",
+      "example": "Dono de loja que vende no WhatsApp e não tem catálogo: esse é o ajuste que você vem adiando.",
+      "on_screen": "LOJA SEM CATÁLOGO",
+      "best_for": "Cortar audiência ampla até o grupo que converte. Envio sobe porque as pessoas marcam umas às outras.",
+      "trap": "Grupo tão grande que não é chamada. 'Empreendedores' não é grupo.",
+      "match": "^\\s*(?:every|all|any)\\s+\\w+|^\\s*[a-z][\\w ]{2,28}(?:ers|ists|ors|ants)\\b\\s*[,:]|^\\s*for (?:viewers|people|anyone|those|everyone)\\b|^\\s*(?:attention|listen up)\\b"
+    },
+    {
+      "id": 15,
+      "name": "O histórico de flop",
+      "template": "Meus primeiros {N} {tentativas} não deram nada. Olha o que mudou no {N+1}.",
+      "example": "Meus primeiros 47 reels deram 300 views em média. O 48 deu 400 mil. Uma coisa era diferente.",
+      "on_screen": "47 FLOPS, DEPOIS ISSO",
+      "best_for": "Quem está começando, que é a maior parte da audiência. Comentário alto.",
+      "trap": "Fazer a mudança parecer sorte. Se a resposta é 'dei sorte', não tem vídeo. E número só se for real e seu.",
+      "match": "\\bmy first\\s+\\d+\\b|\\bfirst\\s+\\d+\\s+(?:reels?|videos?|posts?|clients?|months?)\\b"
+    },
+    {
+      "id": 16,
+      "name": "A pergunta literal",
+      "template": "\"{Pergunta exatamente como foi feita}\" - recebo essa toda semana.",
+      "example": "\"Como posto todo dia sem odiar isso?\" Recebo essa toda semana.",
+      "on_screen": "PERGUNTAM TODA SEMANA",
+      "best_for": "Busca. Pergunta digitada do jeito que as pessoas digitam é o que a busca do Instagram compara.",
+      "trap": "Arrumar a pergunta. O valor é estar nas palavras deles, com erro e tudo.",
+      "match": "^\\s*[\\\"“']?(?:how|what|what'?s|why|when|where|who|which|can|should|do|does|did|is|are|have you|would you)\\b[^?]{3,110}\\?"
+    },
+    {
+      "id": 17,
+      "name": "Um contra o outro",
+      "template": "{A} contra {B}. Rodei os dois por {tempo} e um deles nem chegou perto.",
+      "example": "Carrossel contra reel. Rodei os dois por 90 dias e nem foi perto.",
+      "on_screen": "CARROSSEL vs REEL",
+      "best_for": "Comentários. As pessoas chegam já com opinião, e esse é o ponto.",
+      "trap": "Não escolher. Comparação com final diplomático é vídeo sem final.",
+      "match": "\\b(?:vs\\.?|versus)\\b|\\bdifferences? between\\b|\\b(?:a|the) or (?:b|the)\\b"
+    },
+    {
+      "id": 18,
+      "name": "Demonstração fria",
+      "template": "{Comece no meio da ação, já fazendo a coisa.} Olha o que isso faz.",
+      "example": "Olha o que acontece quando colo a legenda de um concorrente aqui.",
+      "on_screen": "OLHA ISSO",
+      "best_for": "Gravação de tela e qualquer coisa com resultado visível. Zero aquecimento, a mão já está se mexendo.",
+      "trap": "Resultado que demora doze segundos para aparecer. Se o ganho é lento, corte até ele e mostre a espera depois.",
+      "match": "^\\s*watch (?:what|this|me)\\b|^\\s*(?:let me|lemme) show you\\b|^\\s*repeat after me\\b|^\\s*olha (?:o que|isso|aqui)\\b"
+    },
+    {
+      "id": 19,
+      "name": "O prazo",
+      "template": "{Coisa} muda em {data}. Faça {ação} antes disso.",
+      "example": "Seu grid muda de corte assim que você posta um reel. Arrume as capas antes.",
+      "on_screen": "ANTES DE POSTAR DE NOVO",
+      "best_for": "Urgência real. Mudança de plataforma, janela de temporada, atualização de regra.",
+      "trap": "Urgência fabricada. Um prazo falso e todos os próximos perdem valor.",
+      "match": "\\bbefore (?:you|it|they|the)\\b[^.!?]*\\b(?:change|changes|end|ends|close|closes|expires|goes)\\b|\\bchanges on\\b|\\bby 20\\d\\d\\b"
+    },
+    {
+      "id": 20,
+      "name": "Permissão",
+      "template": "Você não precisa de {a coisa que todo mundo diz que você precisa}.",
+      "example": "Você não precisa de nicho. Precisa de uma pessoa que você sabe nomear.",
+      "on_screen": "VOCÊ NÃO PRECISA DE NICHO",
+      "best_for": "Alívio. Salvamento altíssimo, porque tira um bloqueio em vez de adicionar tarefa.",
+      "trap": "Tirar o bloqueio e não colocar nada no lugar. A segunda metade é o vídeo inteiro.",
+      "match": "\\byou (?:do not|don'?t|dont) need\\b|\\bstop (?:trying to|worrying about)\\b|\\bvocê não precisa\\b|\\bvoce nao precisa\\b|\\bpare de tentar\\b"
+    },
+    {
+      "id": 21,
+      "name": "Começo no meio da frase",
+      "template": "{...e foi aí que {a virada}.}",
+      "example": "...e foi aí que o cliente pediu o Pix de volta. Três dias depois de aprovar.",
+      "on_screen": "PEDIU O PIX DE VOLTA",
+      "best_for": "História. Começar no meio da cena faz quem assiste sentir que chegou atrasado, e isso é motivo para ficar.",
+      "trap": "Nunca voltar para preencher o buraco. Entregue o contexto até o segundo oito ou parece erro.",
+      "match": "^\\s*(?:\\.\\.\\.|…)|^\\s*(?:and (?:that'?s|that is|then) when|so (?:he|she|they) (?:said|asked))\\b|^\\s*(?:uh|um)\\b"
+    },
+    {
+      "id": 22,
+      "name": "Inversão contrária",
+      "template": "{Dito conhecido, invertido.}",
+      "example": "Bonzinho chega primeiro.",
+      "on_screen": "BONZINHO CHEGA PRIMEIRO",
+      "best_for": "Comentários. Quem assiste precisa parar e conferir se ouviu direito.",
+      "trap": "Inverter um dito que ninguém fala. O original precisa ser reflexo, ou a inversão é só uma frase.",
+      "match": "^\\s*[A-Za-z][\\w' ]{2,34}\\b(?:finish|finishes|win|wins|lose|loses|beats?|is|are)\\s+(?:first|last|dead|wrong|right|better|overrated|underrated)\\b"
+    },
+    {
+      "id": 23,
+      "name": "A estatística",
+      "template": "{N}% de {grupo} {fato surpreendente}.",
+      "example": "33% dos formados no ensino médio nunca leem outro livro.",
+      "on_screen": "33% NUNCA LÊ DE NOVO",
+      "best_for": "Envios. Número que a pessoa repete no jantar é número que ela manda para alguém.",
+      "trap": "Estatística sem fonte. Diga de onde veio no vídeo ou não use. Nunca invente o número.",
+      "match": "^\\s*\\d[\\d,.]*\\s?%|\\b\\d[\\d,.]*\\s?%\\s+of\\b|^\\s*\\d[\\d,.]*\\s?%|\\b\\d[\\d,.]*\\s?%\\s+(?:de|dos|das)\\b"
+    },
+    {
+      "id": 24,
+      "name": "A revelação",
+      "template": "Esse é o novo {coisa}.",
+      "example": "Esse é o novo celular da Sony, e ele resolve a única coisa que eu odiava.",
+      "on_screen": "O NOVO",
+      "best_for": "Qualquer coisa física ou visual. O objeto é o gancho e as palavras são legenda dele.",
+      "trap": "Levantar a coisa sem dizer o que ela muda. Revelação sem tensão é anúncio.",
+      "match": "^\\s*(?:so,?\\s+)?(?:this|these|here) (?:is|are)\\s+(?:the\\s+)?(?:new|my new)\\b|^\\s*(?:so,?\\s+)?this (?:new|tiny|little)\\b|^\\s*this \\w+ has (?:the|a)\\b"
+    },
+    {
+      "id": 25,
+      "name": "Resultado de outra pessoa",
+      "template": "Teve um {pessoa} que {resultado} em {tempo}.",
+      "example": "Teve um criador que ganhou um milhão de inscritos em um mês.",
+      "on_screen": "1M EM UM MÊS",
+      "best_for": "Prova quando você ainda não tem seu próprio número. Terceira pessoa pode, se for verdade.",
+      "trap": "Sem nome e sem link. Milagre anônimo é boato. Cite a fonte e o vídeo original modelado.",
+      "match": "\\bthere (?:was|is) (?:one|a|this)\\b|\\b(?:one|a) (?:guy|girl|creator|student|founder|kid|client|friend) (?:i know |who |that )(?:\\w+ed|grew|made|built|went|took|got|hit)\\b|\\bwe had a new\\b"
+    },
+    {
+      "id": 26,
+      "name": "O superlativo",
+      "template": "O {mais rápido / maior / único} {coisa} é {a resposta}.",
+      "example": "O jeito mais rápido de ganhar confiança é construir prova que ninguém discute.",
+      "on_screen": "O JEITO MAIS RÁPIDO",
+      "best_for": "Vídeo de uma afirmação só, sem história. É o formato mais comum e o mais fácil de escrever mal.",
+      "trap": "Superlativo com resposta mole. Se a segunda metade é 'constância', você não disse nada e os comentários vão dizer isso.",
+      "match": "^\\s*(?:the\\s+)?(?:fastest|quickest|best|worst|biggest|greatest|easiest|hardest|only|number one|#1|most important)\\s+\\w+|\\bthe (?:fastest|best|worst|biggest|greatest|only) way to\\b|^\\s*(?:o|a)\\s+(?:jeito mais rápido|forma mais rápida|maior|melhor|pior|único|unico)\\b"
+    }
+  ],
+  "classify_order": [
+    1,
+    23,
+    5,
+    4,
+    3,
+    15,
+    20,
+    7,
+    9,
+    26,
+    25,
+    24,
+    18,
+    17,
+    8,
+    6,
+    16,
+    12,
+    10,
+    2,
+    13,
+    19,
+    21,
+    22,
+    11,
+    14
+  ]
+}
