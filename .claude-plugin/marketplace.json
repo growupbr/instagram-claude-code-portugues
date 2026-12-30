@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "instagram-claude-code-portugues",
+  "description": "Skills do Claude Code para Instagram em português brasileiro",
+  "owner": {
+    "name": "growupbr",
+    "url": "https://github.com/growupbr"
+  },
+  "plugins": [
+    {
+      "name": "instagram-portugues",
+      "description": "13 skills do Claude Code para Instagram em português: Reel com nota de gancho, vídeos virais do nicho, legenda, carrossel, stories, humanizador e plano da semana.",
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/growupbr/instagram-claude-code-portugues"
+    }
+  ]
+}

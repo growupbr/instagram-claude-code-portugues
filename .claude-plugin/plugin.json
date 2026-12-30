@@ -1,0 +1,9 @@
+{
+  "name": "instagram-portugues",
+  "description": "13 skills gratuitas do Claude Code para Instagram em português brasileiro: roteiro de Reel com nota de gancho, pesquisa de vídeos virais, legenda, carrossel, stories, plano da semana, humanizador que tira a cara de IA, comentários, DM e auditoria do perfil. Para dono de empresa e quem vende pelo Instagram no Brasil.",
+  "version": "1.0.0",
+  "homepage": "https://github.com/growupbr/instagram-claude-code-portugues",
+  "repository": "https://github.com/growupbr/instagram-claude-code-portugues",
+  "license": "MIT",
+  "keywords": ["instagram", "claude-code", "claude-skills", "reels", "roteiro", "gancho-viral", "legenda", "carrossel", "stories", "marketing-digital", "conteudo", "humanizador", "social-media", "portugues", "pt-br", "brasil"]
+}
