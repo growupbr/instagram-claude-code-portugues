@@ -132,6 +132,17 @@ IMPERATIVES = {
     "comente", "comenta", "segue", "anota", "anote",
 }
 
+ACCENT_RE = re.compile(r"[À-ÖØ-öø-ÿ]")
+PORTUGUESE_MARKERS = {
+    "que", "de", "da", "dos", "das", "em", "com", "uma", "na", "nos",
+    "nas", "por", "seu", "sua", "seus", "suas", "eu", "ele", "ela", "isso",
+    "esse", "essa", "este", "esta", "como", "quando", "mais", "gente",
+}
+ENGLISH_STAKES = {"no"}
+ENGLISH_OPENERS = {"so", "um", "as a"}
+ENGLISH_IMPERATIVES = {"do"}
+
+
 DEALBREAKERS = [
     (re.compile(r"(?i)^\s*(?:stop scrolling|don'?t scroll)"),
      "Opens with \"stop scrolling\". Asking for attention proves you have not earned it."),
@@ -167,6 +178,37 @@ def words(text):
     return WORD_RE.findall(re.sub(r"(?<=\d),(?=\d)", "", text))
 
 
+def is_portuguese(text):
+    return bool(ACCENT_RE.search(text)) or any(
+        norm(w) in PORTUGUESE_MARKERS for w in words(text))
+
+
+def tension_positions(text):
+    low = [norm(w) for w in words(text)]
+    portuguese = is_portuguese(text)
+    return [i for i, w in enumerate(low)
+            if w in STAKES
+            and not (portuguese and w in ENGLISH_STAKES)
+            and not (w == "para" and low[i + 1:i + 2] != ["de"])]
+
+
+def opens_with_imperative(text):
+    low = [norm(w) for w in words(text)]
+    if not low or low[0] not in IMPERATIVES:
+        return False
+    if low[0] == "para":
+        return low[1:2] == ["de"]
+    return not (is_portuguese(text) and low[0] in ENGLISH_IMPERATIVES)
+
+
+def weak_opener(text):
+    line = " ".join(norm(w) for w in words(text)) + " "
+    portuguese = is_portuguese(text)
+    return next((weak for weak in WEAK_OPENERS
+                 if line.startswith(weak + " ")
+                 and not (portuguese and weak in ENGLISH_OPENERS)), None)
+
+
 def check_length(text):
     """A hook has to land before the thumb moves. Roughly two seconds."""
     w = words(text)
@@ -200,8 +242,7 @@ def check_specificity(text):
 def check_stakes(text):
     """Tension, cost, negation. Something the viewer might lose."""
     w = [norm(x) for x in words(text)]
-    hits = [x for x in w if x in STAKES]
-    markers = sorted(set(hits))
+    markers = sorted({w[i] for i in tension_positions(text)})
     if re.search(r"(?:R\$|\$)\s?\d", text):
         markers.append("um preço")
     n = len(markers)
@@ -217,16 +258,12 @@ def check_frontload(text):
     if not w:
         return 0.0, "empty"
     low = [norm(x) for x in w]
-    opener = " ".join(low[:2])
-    penalty = 0
-    hit_opener = None
-    for weak in WEAK_OPENERS:
-        if opener.startswith(weak) or low[0] == weak:
-            penalty, hit_opener = 30, weak
-            break
+    hit_opener = weak_opener(text)
+    penalty = 30 if hit_opener else 0
+    tension = set(tension_positions(text))
     payload = None
     for i, token in enumerate(low):
-        if (token in STAKES or token in SPOKEN_NUMBERS or token in MONEY_WORDS
+        if (i in tension or token in SPOKEN_NUMBERS or token in MONEY_WORDS
                 or NUMBER_RE.match(w[i]) or (i and PROPER_RE.match(w[i]))):
             payload = i
             break
@@ -253,7 +290,7 @@ def check_address(text):
     if re.search(r"\b(you|your|youre|yourself|voce|seu|sua|seus|suas|dono|dona|"
                  r"empresario|empresaria|empreendedor|empreendedora)\b", low):
         return 100.0, "fala com quem assiste (você/seu/dono)"
-    if w and w[0] in IMPERATIVES:
+    if opens_with_imperative(text):
         return 90.0, f"abre com imperativo (\"{w[0]}\")"
     if re.search(r"\b(i|my|me|we|our|eu|meu|minha|meus|minhas|nosso|nossa)\b", low):
         return 70.0, "primeira pessoa, sem chamar quem assiste"
